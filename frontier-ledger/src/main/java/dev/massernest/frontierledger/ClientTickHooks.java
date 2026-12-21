@@ -13,7 +13,7 @@ public final class ClientTickHooks {
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
-        while (ClientHooksKeyAccess.consumeOpenJournal()) {
+        while (ClientHooks.consumeOpenJournalClick()) {
             if (minecraft.player != null && minecraft.screen == null) {
                 minecraft.setScreen(new JournalScreen());
             }
