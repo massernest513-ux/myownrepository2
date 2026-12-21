@@ -20,4 +20,8 @@ public final class ClientHooks {
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(OPEN_JOURNAL);
     }
+
+    public static boolean consumeOpenJournalClick() {
+        return OPEN_JOURNAL.consumeClick();
+    }
 }
