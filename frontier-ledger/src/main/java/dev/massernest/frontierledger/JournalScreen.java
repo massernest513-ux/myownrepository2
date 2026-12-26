@@ -26,8 +26,9 @@ public final class JournalScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        // Keep the 3D world visible, but dim it without applying a blur to the GUI.
-        graphics.fill(0, 0, this.width, this.height, 0x66000000);
+        // Blur/dim the world first. Draw the journal UI afterward so it remains crisp.
+        renderBackground(graphics, mouseX, mouseY, partialTick);
+
         int left = (this.width - 300) / 2;
         int top = (this.height - 190) / 2;
         graphics.fill(left, top, left + 300, top + 145, 0xEE18232B);
