@@ -26,9 +26,8 @@ public final class JournalScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        // Blur/dim the world first. Draw the journal UI afterward so it remains crisp.
-        renderBackground(graphics, mouseX, mouseY, partialTick);
-
+        // Intentionally do not render a background here: the world stays sharp
+        // and the journal widgets/panel are drawn directly on top of it.
         int left = (this.width - 300) / 2;
         int top = (this.height - 190) / 2;
         graphics.fill(left, top, left + 300, top + 145, 0xEE18232B);
